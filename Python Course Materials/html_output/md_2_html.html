@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>md_2_html.py</title>
+</head>
+<body>
+<pre>
+import os
+
+# Folder containing files
+input_folder = os.getcwd()  # Current working directory
+output_folder = os.getcwd() + "/html_output"  # Output folder for HTML files
+
+# Create output folder if it doesn't exist
+os.makedirs(output_folder, exist_ok=True)
+
+# Loop through all files in the input folder
+for filename in os.listdir(input_folder):
+    file_path = os.path.join(input_folder, filename)
+
+    # Skip directories
+    if os.path.isdir(file_path):
+        continue
+
+    # Read file content
+    with open(file_path, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    # Create HTML content
+    html_content = f"""<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{filename}</title>
+</head>
+<body>
+<pre>
+{content}
+</pre>
+</body>
+</html>
+"""
+
+    # Save as .html
+    output_file = os.path.join(output_folder, f"{os.path.splitext(filename)[0]}.html")
+    with open(output_file, "w", encoding="utf-8") as f:
+        f.write(html_content)
+
+print("Conversion complete!")
+</pre>
+</body>
+</html>

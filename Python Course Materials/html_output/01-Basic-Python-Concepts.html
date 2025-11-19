@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01 Basic Python Concepts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            color: #2c3e50;
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        h2 {
+            font-size: 2em;
+            border-bottom: 2px solid #95a5a6;
+            padding-bottom: 8px;
+        }
+        
+        h3 {
+            font-size: 1.5em;
+            color: #34495e;
+        }
+        
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #e74c3c;
+        }
+        
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-bottom: 16px;
+            border-left: 4px solid #3498db;
+        }
+        
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: 0.95em;
+        }
+        
+        ul, ol {
+            margin-bottom: 16px;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #f0f0f0;
+        }
+        
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 16px;
+            margin: 16px 0;
+            color: #555;
+            font-style: italic;
+            background-color: #f9f9f9;
+            padding: 12px 16px;
+            border-radius: 4px;
+        }
+        
+        a {
+            color: #3498db;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.3s;
+        }
+        
+        a:hover {
+            border-bottom: 1px solid #3498db;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin: 16px 0;
+        }
+        
+        hr {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            margin: 24px 0;
+        }
+        
+        .toc {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            margin-bottom: 8px;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="01-basic-python-concepts">01 - Basic Python Concepts 🐍</h1>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#introduction-to-python">Introduction to Python</a></li>
+<li><a href="#data-types">Data Types</a></li>
+<li><a href="#variables">Variables</a></li>
+<li><a href="#arithmetic-operations">Arithmetic Operations</a></li>
+<li><a href="#string-operations">String Operations</a></li>
+<li><a href="#inputoutput">Input/Output</a></li>
+<li><a href="#type-conversion">Type Conversion</a></li>
+<li><a href="#practice-exercises">Practice Exercises</a></li>
+</ul>
+<hr />
+<h2 id="introduction-to-python">Introduction to Python</h2>
+<p><strong>Python</strong> is a high-level, interpreted, and general-purpose programming language known for its simplicity and readability.</p>
+<h3 id="why-python-for-data-science">Why Python for Data Science?</h3>
+<ul>
+<li>✅ <strong>Easy to Learn</strong>: Simple, clean syntax</li>
+<li>✅ <strong>Powerful Libraries</strong>: NumPy, Pandas, Scikit-learn</li>
+<li>✅ <strong>Large Community</strong>: Extensive support and resources</li>
+<li>✅ <strong>Versatile</strong>: Web dev, automation, AI/ML, data analysis</li>
+<li>✅ <strong>Interpreted</strong>: No compilation needed</li>
+</ul>
+<h3 id="python-features">Python Features</h3>
+<ul>
+<li><strong>Interpreted Language</strong>: Code executed line by line</li>
+<li><strong>Dynamically Typed</strong>: No need to declare variable types</li>
+<li><strong>Object-Oriented</strong>: Everything is an object</li>
+<li><strong>Indentation-Based</strong>: Uses whitespace for code blocks</li>
+</ul>
+<hr />
+<h2 id="data-types">Data Types</h2>
+<p>Python has several built-in data types. Understanding them is crucial!</p>
+<h3 id="1-numeric-types">1. Numeric Types</h3>
+<h4 id="integer-int"><strong>Integer (int)</strong></h4>
+<p>Whole numbers without decimal points.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">age</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="n">year</span> <span class="o">=</span> <span class="mi">2024</span>
+<span class="n">negative_num</span> <span class="o">=</span> <span class="o">-</span><span class="mi">10</span>
+<span class="n">large_num</span> <span class="o">=</span> <span class="mi">1_000_000</span>  <span class="c1"># Underscores for readability</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">age</span><span class="p">))</span>  <span class="c1"># Output: &lt;class &#39;int&#39;&gt;</span>
+</code></pre></div>
+
+<h4 id="float-float"><strong>Float (float)</strong></h4>
+<p>Numbers with decimal points.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">pi</span> <span class="o">=</span> <span class="mf">3.14159</span>
+<span class="n">temperature</span> <span class="o">=</span> <span class="o">-</span><span class="mf">5.5</span>
+<span class="n">scientific</span> <span class="o">=</span> <span class="mf">2.5e3</span>  <span class="c1"># 2.5 × 10³ = 2500.0</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">pi</span><span class="p">))</span>  <span class="c1"># Output: &lt;class &#39;float&#39;&gt;</span>
+</code></pre></div>
+
+<h4 id="complex-complex"><strong>Complex (complex)</strong></h4>
+<p>Numbers with real and imaginary parts.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">z</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">+</span> <span class="mi">4</span><span class="n">j</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">real</span><span class="p">)</span>  <span class="c1"># Output: 3.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">imag</span><span class="p">)</span>  <span class="c1"># Output: 4.0</span>
+</code></pre></div>
+
+<h3 id="2-string-type-str">2. String Type (str)</h3>
+<p>Sequences of characters enclosed in quotes.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;Python&quot;</span>
+<span class="n">greeting</span> <span class="o">=</span> <span class="s1">&#39;Hello, World!&#39;</span>
+<span class="n">multiline</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;This is a</span>
+<span class="s2">multiline string&quot;&quot;&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>  <span class="c1"># Output: &lt;class &#39;str&#39;&gt;</span>
+</code></pre></div>
+
+<h3 id="3-boolean-type-bool">3. Boolean Type (bool)</h3>
+<p>Represents <code>True</code> or <code>False</code> values.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">is_student</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">has_graduated</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">is_student</span><span class="p">))</span>  <span class="c1"># Output: &lt;class &#39;bool&#39;&gt;</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">5</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">)</span>  <span class="c1"># Output: True</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">10</span> <span class="o">==</span> <span class="mi">5</span><span class="p">)</span>  <span class="c1"># Output: False</span>
+</code></pre></div>
+
+<h3 id="4-none-type">4. None Type</h3>
+<p>Represents the absence of a value.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>  <span class="c1"># Output: &lt;class &#39;NoneType&#39;&gt;</span>
+</code></pre></div>
+
+<hr />
+<h2 id="variables">Variables</h2>
+<p>Variables are containers for storing data values.</p>
+<h3 id="variable-naming-rules">Variable Naming Rules</h3>
+<p>✅ <strong>Valid</strong>:
+- Must start with letter or underscore: <code>name</code>, <code>_value</code>
+- Can contain letters, numbers, underscores: <code>user_123</code>
+- Case-sensitive: <code>Age</code> ≠ <code>age</code></p>
+<p>❌ <strong>Invalid</strong>:
+- Cannot start with number: <code>2name</code>
+- Cannot contain spaces: <code>first name</code>
+- Cannot use reserved keywords: <code>class</code>, <code>if</code>, <code>for</code></p>
+<h3 id="variable-assignment">Variable Assignment</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Single assignment</span>
+<span class="n">x</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="c1"># Multiple assignment</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span>
+
+<span class="c1"># Same value to multiple variables</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">y</span> <span class="o">=</span> <span class="n">z</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="c1"># Swapping values</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span>  <span class="c1"># Now a=10, b=5</span>
+</code></pre></div>
+
+<h3 id="naming-conventions-pep-8">Naming Conventions (PEP 8)</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Snake case for variables and functions (recommended)</span>
+<span class="n">student_name</span> <span class="o">=</span> <span class="s2">&quot;Alice&quot;</span>
+<span class="n">total_marks</span> <span class="o">=</span> <span class="mi">95</span>
+
+<span class="c1"># Constants in uppercase</span>
+<span class="n">PI</span> <span class="o">=</span> <span class="mf">3.14159</span>
+<span class="n">MAX_SIZE</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="c1"># Class names in PascalCase (we&#39;ll learn later)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">StudentRecord</span><span class="p">:</span>
+    <span class="k">pass</span>
+</code></pre></div>
+
+<hr />
+<h2 id="arithmetic-operations">Arithmetic Operations</h2>
+<p>Python supports all standard mathematical operations.</p>
+<h3 id="basic-operators">Basic Operators</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Addition</span>
+<span class="n">result</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">+</span> <span class="mi">5</span>  <span class="c1"># 15</span>
+
+<span class="c1"># Subtraction</span>
+<span class="n">result</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">-</span> <span class="mi">5</span>  <span class="c1"># 5</span>
+
+<span class="c1"># Multiplication</span>
+<span class="n">result</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">*</span> <span class="mi">5</span>  <span class="c1"># 50</span>
+
+<span class="c1"># Division (always returns float)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">/</span> <span class="mi">3</span>  <span class="c1"># 3.3333...</span>
+
+<span class="c1"># Floor Division (integer division)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">//</span> <span class="mi">3</span>  <span class="c1"># 3</span>
+
+<span class="c1"># Modulus (remainder)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">%</span> <span class="mi">3</span>  <span class="c1"># 1</span>
+
+<span class="c1"># Exponentiation (power)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">**</span> <span class="mi">3</span>  <span class="c1"># 8 (2³)</span>
+</code></pre></div>
+
+<h3 id="operator-precedence-pemdas">Operator Precedence (PEMDAS)</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Parentheses, Exponents, Multiplication/Division, Addition/Subtraction</span>
+<span class="n">result</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="mi">4</span>  <span class="c1"># 14 (not 20!)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="mi">4</span>  <span class="c1"># 20</span>
+
+<span class="c1"># Complex example</span>
+<span class="n">result</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">8</span> <span class="o">/</span> <span class="mi">4</span>
+<span class="c1"># = 10 + 5 * 4 - 2</span>
+<span class="c1"># = 10 + 20 - 2</span>
+<span class="c1"># = 28</span>
+</code></pre></div>
+
+<h3 id="augmented-assignment-operators">Augmented Assignment Operators</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="n">x</span> <span class="o">+=</span> <span class="mi">5</span>   <span class="c1"># x = x + 5  → x = 15</span>
+<span class="n">x</span> <span class="o">-=</span> <span class="mi">3</span>   <span class="c1"># x = x - 3  → x = 12</span>
+<span class="n">x</span> <span class="o">*=</span> <span class="mi">2</span>   <span class="c1"># x = x * 2  → x = 24</span>
+<span class="n">x</span> <span class="o">/=</span> <span class="mi">4</span>   <span class="c1"># x = x / 4  → x = 6.0</span>
+<span class="n">x</span> <span class="o">//=</span> <span class="mi">2</span>  <span class="c1"># x = x // 2 → x = 3.0</span>
+<span class="n">x</span> <span class="o">%=</span> <span class="mi">2</span>   <span class="c1"># x = x % 2  → x = 1.0</span>
+<span class="n">x</span> <span class="o">**=</span> <span class="mi">3</span>  <span class="c1"># x = x ** 3 → x = 1.0</span>
+</code></pre></div>
+
+<h3 id="built-in-math-functions">Built-in Math Functions</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Absolute value</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">))</span>  <span class="c1"># 10</span>
+
+<span class="c1"># Power</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>  <span class="c1"># 8</span>
+
+<span class="c1"># Round</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="mf">3.14159</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>  <span class="c1"># 3.14</span>
+
+<span class="c1"># Min and Max</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>  <span class="c1"># 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>  <span class="c1"># 5</span>
+
+<span class="c1"># Sum</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]))</span>  <span class="c1"># 10</span>
+</code></pre></div>
+
+<h3 id="math-module-advanced">Math Module (Advanced)</h3>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>      <span class="c1"># 4.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mf">3.2</span><span class="p">))</span>     <span class="c1"># 4</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="mf">3.8</span><span class="p">))</span>    <span class="c1"># 3</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>            <span class="c1"># 3.14159...</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>  <span class="c1"># 120</span>
+</code></pre></div>
+
+<hr />
+<h2 id="string-operations">String Operations</h2>
+<p>Strings are immutable sequences of characters.</p>
+<h3 id="string-creation">String Creation</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Single quotes</span>
+<span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;Alice&#39;</span>
+
+<span class="c1"># Double quotes</span>
+<span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;Hello, World!&quot;</span>
+
+<span class="c1"># Triple quotes (multiline)</span>
+<span class="n">paragraph</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;This is line 1.</span>
+<span class="s2">This is line 2.</span>
+<span class="s2">This is line 3.&quot;&quot;&quot;</span>
+
+<span class="c1"># Escape characters</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;He said, </span><span class="se">\&quot;</span><span class="s2">Python is awesome!</span><span class="se">\&quot;</span><span class="s2">&quot;</span>
+<span class="n">path</span> <span class="o">=</span> <span class="s2">&quot;C:</span><span class="se">\\</span><span class="s2">Users</span><span class="se">\\</span><span class="s2">Documents&quot;</span>
+</code></pre></div>
+
+<h3 id="string-indexing-slicing">String Indexing &amp; Slicing</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;Python&quot;</span>
+
+<span class="c1"># Indexing (0-based)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>   <span class="c1"># &#39;P&#39;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>   <span class="c1"># &#39;n&#39;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># &#39;n&#39; (last character)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>  <span class="c1"># &#39;o&#39; (second from last)</span>
+
+<span class="c1"># Slicing [start:end:step]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">])</span>    <span class="c1"># &#39;Pyt&#39;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>     <span class="c1"># &#39;Pyt&#39; (start from beginning)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="mi">3</span><span class="p">:])</span>     <span class="c1"># &#39;hon&#39; (go to end)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[:])</span>      <span class="c1"># &#39;Python&#39; (entire string)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[::</span><span class="mi">2</span><span class="p">])</span>    <span class="c1"># &#39;Pto&#39; (every 2nd character)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>   <span class="c1"># &#39;nohtyP&#39; (reverse)</span>
+</code></pre></div>
+
+<h3 id="string-concatenation-repetition">String Concatenation &amp; Repetition</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Concatenation</span>
+<span class="n">first</span> <span class="o">=</span> <span class="s2">&quot;Hello&quot;</span>
+<span class="n">last</span> <span class="o">=</span> <span class="s2">&quot;World&quot;</span>
+<span class="n">full</span> <span class="o">=</span> <span class="n">first</span> <span class="o">+</span> <span class="s2">&quot; &quot;</span> <span class="o">+</span> <span class="n">last</span>  <span class="c1"># &quot;Hello World&quot;</span>
+
+<span class="c1"># Repetition</span>
+<span class="n">repeat</span> <span class="o">=</span> <span class="s2">&quot;Ha&quot;</span> <span class="o">*</span> <span class="mi">3</span>  <span class="c1"># &quot;HaHaHa&quot;</span>
+
+<span class="c1"># f-strings (Python 3.6+) - RECOMMENDED</span>
+<span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;Alice&quot;</span>
+<span class="n">age</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;My name is </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> and I&#39;m </span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2"> years old.&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>  <span class="c1"># My name is Alice and I&#39;m 25 years old.</span>
+
+<span class="c1"># format() method</span>
+<span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;Name: </span><span class="si">{}</span><span class="s2">, Age: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">)</span>
+
+<span class="c1"># Old style (avoid)</span>
+<span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;Name: </span><span class="si">%s</span><span class="s2">, Age: </span><span class="si">%d</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="string-methods">String Methods</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;  Hello, Python!  &quot;</span>
+
+<span class="c1"># Case conversion</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>       <span class="c1"># &quot;  HELLO, PYTHON!  &quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>       <span class="c1"># &quot;  hello, python!  &quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">capitalize</span><span class="p">())</span>  <span class="c1"># &quot;  hello, python!  &quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">title</span><span class="p">())</span>       <span class="c1"># &quot;  Hello, Python!  &quot;</span>
+
+<span class="c1"># Whitespace removal</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>   <span class="c1"># &quot;Hello, Python!&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">lstrip</span><span class="p">())</span>  <span class="c1"># &quot;Hello, Python!  &quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">rstrip</span><span class="p">())</span>  <span class="c1"># &quot;  Hello, Python!&quot;</span>
+
+<span class="c1"># Search and replace</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;Python&quot;</span><span class="p">,</span> <span class="s2">&quot;World&quot;</span><span class="p">))</span>  <span class="c1"># &quot;  Hello, World!  &quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&quot;Python&quot;</span><span class="p">))</span>   <span class="c1"># 9 (index where found)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">&quot;l&quot;</span><span class="p">))</span>       <span class="c1"># 2</span>
+
+<span class="c1"># Check methods</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="o">.</span><span class="n">isalpha</span><span class="p">())</span>   <span class="c1"># True</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;123&quot;</span><span class="o">.</span><span class="n">isdigit</span><span class="p">())</span>     <span class="c1"># True</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;hello123&quot;</span><span class="o">.</span><span class="n">isalnum</span><span class="p">())</span>  <span class="c1"># True</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;   &quot;</span><span class="o">.</span><span class="n">isspace</span><span class="p">())</span>     <span class="c1"># True</span>
+
+<span class="c1"># Split and join</span>
+<span class="n">sentence</span> <span class="o">=</span> <span class="s2">&quot;Python is awesome&quot;</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">sentence</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>  <span class="c1"># [&#39;Python&#39;, &#39;is&#39;, &#39;awesome&#39;]</span>
+<span class="n">joined</span> <span class="o">=</span> <span class="s2">&quot;-&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>  <span class="c1"># &quot;Python-is-awesome&quot;</span>
+
+<span class="c1"># Check start/end</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Python&quot;</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;Py&quot;</span><span class="p">))</span>  <span class="c1"># True</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Python&quot;</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;on&quot;</span><span class="p">))</span>    <span class="c1"># True</span>
+</code></pre></div>
+
+<h3 id="string-length">String Length</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;Python&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>  <span class="c1"># 6</span>
+</code></pre></div>
+
+<hr />
+<h2 id="inputoutput">Input/Output</h2>
+<h3 id="output-print">Output - print()</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Basic printing</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello, World!&quot;</span><span class="p">)</span>
+
+<span class="c1"># Multiple values</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Name:&quot;</span><span class="p">,</span> <span class="s2">&quot;Alice&quot;</span><span class="p">,</span> <span class="s2">&quot;Age:&quot;</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+
+<span class="c1"># Separator and end parameters</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;apple&quot;</span><span class="p">,</span> <span class="s2">&quot;banana&quot;</span><span class="p">,</span> <span class="s2">&quot;cherry&quot;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;, &quot;</span><span class="p">)</span>  <span class="c1"># apple, banana, cherry</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;World&quot;</span><span class="p">)</span>  <span class="c1"># Hello World (same line)</span>
+
+<span class="c1"># Formatted output</span>
+<span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;Alice&quot;</span>
+<span class="n">score</span> <span class="o">=</span> <span class="mf">95.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Student: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">, Score: </span><span class="si">{</span><span class="n">score</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># Score: 95.5</span>
+</code></pre></div>
+
+<h3 id="input-input">Input - input()</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># String input (default)</span>
+<span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your name: &quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+
+<span class="c1"># Numeric input (requires conversion)</span>
+<span class="n">age</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your age: &quot;</span><span class="p">))</span>
+<span class="n">height</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your height in meters: &quot;</span><span class="p">))</span>
+
+<span class="c1"># Multiple inputs</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter two numbers: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+
+<span class="c1"># Or in one line</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter two numbers: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+</code></pre></div>
+
+<hr />
+<h2 id="type-conversion">Type Conversion</h2>
+<p>Converting between data types is essential in Python.</p>
+<h3 id="implicit-conversion-automatic">Implicit Conversion (Automatic)</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># int + float → float</span>
+<span class="n">result</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">+</span> <span class="mf">5.5</span>  <span class="c1"># 15.5 (float)</span>
+
+<span class="c1"># bool → int</span>
+<span class="n">result</span> <span class="o">=</span> <span class="kc">True</span> <span class="o">+</span> <span class="mi">5</span>  <span class="c1"># 6 (True is 1)</span>
+</code></pre></div>
+
+<h3 id="explicit-conversion-manual">Explicit Conversion (Manual)</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># To integer</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">5.9</span><span class="p">)</span>      <span class="c1"># 5</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="s2">&quot;100&quot;</span><span class="p">)</span>    <span class="c1"># 100</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>     <span class="c1"># 1</span>
+
+<span class="c1"># To float</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>      <span class="c1"># 5.0</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;3.14&quot;</span><span class="p">)</span> <span class="c1"># 3.14</span>
+
+<span class="c1"># To string</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>      <span class="c1"># &quot;100&quot;</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="mf">3.14</span><span class="p">)</span>     <span class="c1"># &quot;3.14&quot;</span>
+
+<span class="c1"># To boolean</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>       <span class="c1"># True</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>       <span class="c1"># False</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>      <span class="c1"># False (empty string)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="s2">&quot;Hi&quot;</span><span class="p">)</span>    <span class="c1"># True (non-empty string)</span>
+</code></pre></div>
+
+<h3 id="checking-types">Checking Types</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>           <span class="c1"># &lt;class &#39;int&#39;&gt;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="nb">int</span><span class="p">))</span>  <span class="c1"># True</span>
+</code></pre></div>
+
+<hr />
+<h2 id="practice-exercises">Practice Exercises</h2>
+<h3 id="exercise-1-basic-operations">Exercise 1: Basic Operations</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Calculate the area of a rectangle</span>
+<span class="n">length</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">width</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">area</span> <span class="o">=</span> <span class="n">length</span> <span class="o">*</span> <span class="n">width</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Area: </span><span class="si">{</span><span class="n">area</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Calculate compound interest</span>
+<span class="n">principal</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="n">rate</span> <span class="o">=</span> <span class="mi">5</span>  <span class="c1"># percentage</span>
+<span class="n">time</span> <span class="o">=</span> <span class="mi">2</span>  <span class="c1"># years</span>
+<span class="n">compound_interest</span> <span class="o">=</span> <span class="n">principal</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">rate</span><span class="o">/</span><span class="mi">100</span><span class="p">)</span> <span class="o">**</span> <span class="n">time</span> <span class="o">-</span> <span class="n">principal</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Compound Interest: </span><span class="si">{</span><span class="n">compound_interest</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="exercise-2-string-manipulation">Exercise 2: String Manipulation</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Reverse your name</span>
+<span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your name: &quot;</span><span class="p">)</span>
+<span class="n">reversed_name</span> <span class="o">=</span> <span class="n">name</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Reversed: </span><span class="si">{</span><span class="n">reversed_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Count vowels</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;Python Programming&quot;</span>
+<span class="n">vowels</span> <span class="o">=</span> <span class="s2">&quot;aeiouAEIOU&quot;</span>
+<span class="n">count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">text</span> <span class="k">if</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">vowels</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Vowels: </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="exercise-3-temperature-converter">Exercise 3: Temperature Converter</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Celsius to Fahrenheit</span>
+<span class="n">celsius</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter temperature in Celsius: &quot;</span><span class="p">))</span>
+<span class="n">fahrenheit</span> <span class="o">=</span> <span class="p">(</span><span class="n">celsius</span> <span class="o">*</span> <span class="mi">9</span><span class="o">/</span><span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">32</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">celsius</span><span class="si">}</span><span class="s2">°C = </span><span class="si">{</span><span class="n">fahrenheit</span><span class="si">}</span><span class="s2">°F&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="exercise-4-swap-two-numbers">Exercise 4: Swap Two Numbers</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Method 1: Using temporary variable</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span>
+<span class="n">temp</span> <span class="o">=</span> <span class="n">a</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">b</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">temp</span>
+
+<span class="c1"># Method 2: Pythonic way</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;a = </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">, b = </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<hr />
+<h2 id="key-takeaways">Key Takeaways 🎯</h2>
+<ol>
+<li><strong>Python is dynamically typed</strong> - no need to declare types</li>
+<li><strong>Everything is an object</strong> - even numbers and strings</li>
+<li><strong>Use f-strings</strong> for string formatting (modern and readable)</li>
+<li><strong>Remember operator precedence</strong> - use parentheses for clarity</li>
+<li><strong>Strings are immutable</strong> - methods return new strings</li>
+<li><strong>Always convert input()</strong> - it returns strings by default</li>
+</ol>
+<hr />
+<h2 id="common-mistakes-to-avoid">Common Mistakes to Avoid ❌</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Mistake 1: Forgetting to convert input</span>
+<span class="n">age</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter age: &quot;</span><span class="p">)</span>  <span class="c1"># This is a string!</span>
+<span class="c1"># age + 5  # ERROR!</span>
+<span class="n">age</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter age: &quot;</span><span class="p">))</span>  <span class="c1"># Correct</span>
+
+<span class="c1"># Mistake 2: Integer division in Python 2 style</span>
+<span class="n">result</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">/</span> <span class="mi">2</span>  <span class="c1"># 2.5 in Python 3 (correct)</span>
+<span class="c1"># Use // for integer division</span>
+
+<span class="c1"># Mistake 3: Modifying strings</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;Hello&quot;</span>
+<span class="c1"># text[0] = &#39;h&#39;  # ERROR! Strings are immutable</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s1">&#39;h&#39;</span> <span class="o">+</span> <span class="n">text</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>  <span class="c1"># Correct</span>
+
+<span class="c1"># Mistake 4: Using reserved keywords</span>
+<span class="c1"># class = &quot;A&quot;  # ERROR! &#39;class&#39; is reserved</span>
+<span class="n">student_class</span> <span class="o">=</span> <span class="s2">&quot;A&quot;</span>  <span class="c1"># Correct</span>
+</code></pre></div>
+
+<hr />
+<h2 id="next-steps">Next Steps</h2>
+<p>Now that you understand the basics, move on to <strong><a href="./02-Data-Structures.md">02-Data-Structures.md</a></strong> to learn about Lists, Tuples, Sets, and Dictionaries!</p>
+<hr />
+<p><strong>Happy Coding! 🚀</strong></p>
+    </div>
+</body>
+</html>
